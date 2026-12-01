@@ -1,3 +1,19 @@
+/* Paleta aconchegante */
+:root {
+  --fundo: #faf6f0;
+  --superficie: #ffffff;
+  --texto: #3b2f2a;
+  --texto-suave: #7a6a60;
+  --borda: #eadfd2;
+  --madeira: #a0673a;
+  --madeira-escura: #7f4f2a;
+  --verde: #4f7a5a;
+  --verde-escuro: #3d6147;
+  --terracota: #c8553d;
+  --terracota-escura: #a8432f;
+  --sombra: 0 8px 24px rgba(59, 47, 42, 0.08);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,22 +21,34 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f4f4f9;
-  color: #222;
+  font-family: 'Nunito', Arial, Helvetica, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 600;
 }
 
 header {
-  background: linear-gradient(90deg, #6366f1, #a855f7);
-  color: white;
+  background: linear-gradient(135deg, var(--madeira-escura), var(--madeira) 55%, #c89566);
+  color: #fffaf3;
   text-align: center;
-  padding: 40px 20px;
+  padding: 56px 20px 48px;
+  border-radius: 0 0 32px 32px;
 }
 
 header h1 {
   font-size: 2.2rem;
   margin-bottom: 8px;
+  font-weight: 800;
+}
+
+header p {
+  opacity: 0.9;
 }
 
 main {
@@ -35,7 +63,8 @@ section {
 
 h2 {
   margin-bottom: 20px;
-  color: #6366f1;
+  color: var(--madeira-escura);
+  font-weight: 800;
 }
 
 .cards {
@@ -46,27 +75,31 @@ h2 {
 }
 
 .card {
-  background: white;
-  border-radius: 10px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--sombra);
   width: 260px;
   text-align: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(59, 47, 42, 0.14);
 }
 
 .card img {
   width: 100%;
   display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .card p {
-  padding: 10px;
-  font-weight: bold;
+  padding: 14px 10px;
+  font-weight: 600;
 }
 
 .interativo {
@@ -74,41 +107,42 @@ h2 {
 }
 
 #btnContador {
-  background-color: #6366f1;
+  background-color: var(--madeira);
   color: white;
   border: none;
   padding: 12px 24px;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 #btnContador:hover {
-  background-color: #4f46e5;
+  background-color: var(--madeira-escura);
 }
 
 #btnResetar {
-  background-color: #ef4444;
+  background-color: var(--terracota);
   color: white;
   border: none;
   padding: 12px 24px;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   margin-left: 10px;
 }
 
 #btnResetar:hover {
-  background-color: #dc2626;
+  background-color: var(--terracota-escura);
 }
 
 footer {
   text-align: center;
-  padding: 20px;
-  background-color: #222;
-  color: white;
+  padding: 28px 20px;
+  background-color: var(--texto);
+  color: #f3ebe1;
   margin-top: 40px;
+  border-radius: 32px 32px 0 0;
 }
 
 /* Modo escuro */
@@ -116,17 +150,29 @@ footer {
   margin-top: 12px;
   padding: 8px 16px;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
+  background-color: #fffaf3;
+  color: var(--madeira-escura);
 }
 
 body.dark {
-  background-color: #1e1e2e;
-  color: #eee;
+  --fundo: #1f1a17;
+  --superficie: #2b2420;
+  --texto: #f1e8de;
+  --texto-suave: #b8a99c;
+  --borda: #3d332d;
+  --madeira-escura: #d9a273;
+  background-color: var(--fundo);
+  color: var(--texto);
 }
 
 body.dark .card {
-  background: #2a2a3c;
+  background: var(--superficie);
+}
+
+body.dark footer {
+  background-color: #15110f;
 }
 
 /* Lista de tarefas */
@@ -135,30 +181,40 @@ body.dark .card {
 }
 
 #inputTarefa {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-family: inherit;
+  background: var(--superficie);
+  color: var(--texto);
 }
 
 #btnAdicionar {
-  padding: 10px 16px;
-  background-color: #6366f1;
+  padding: 10px 18px;
+  background-color: var(--verde);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
+}
+
+#btnAdicionar:hover {
+  background-color: var(--verde-escuro);
 }
 
 #listaTarefas {
   list-style: none;
-  margin-top: 16px;
+  margin: 16px auto 0;
+  max-width: 420px;
 }
 
 #listaTarefas li {
-  background: white;
-  padding: 8px;
-  margin-bottom: 6px;
-  border-radius: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  text-align: left;
 }
 
 /* Voltar ao topo */
@@ -167,12 +223,13 @@ body.dark .card {
   bottom: 20px;
   right: 20px;
   padding: 10px 14px;
-  background-color: #6366f1;
+  background-color: var(--verde);
   color: white;
   border: none;
   border-radius: 50%;
   cursor: pointer;
   display: none;
+  box-shadow: var(--sombra);
 }
 
 /* Relógio */
@@ -182,8 +239,8 @@ body.dark .card {
 
 #hora {
   font-size: 2.5rem;
-  font-weight: bold;
-  color: #6366f1;
+  font-weight: 800;
+  color: var(--verde);
 }
 
 /* Zoom na galeria */
@@ -198,22 +255,22 @@ body.dark .card {
 
 /* Compartilhar */
 #btnCompartilhar {
-  background-color: #6366f1;
+  background-color: var(--madeira);
   color: white;
   border: none;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   margin-bottom: 10px;
 }
 
 /* Imprimir */
 #btnImprimir {
-  background-color: #22c55e;
+  background-color: var(--verde);
   color: white;
   border: none;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   margin-left: 8px;
   margin-bottom: 10px;
